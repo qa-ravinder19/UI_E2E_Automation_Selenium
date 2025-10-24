@@ -1,0 +1,68 @@
+package SmokeTest;
+
+import Helpers.CommonMethods;
+import Pages.Config.BaseClass;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.testng.annotations.Test;
+
+public class TC005_Alert extends BaseClass implements CustomerDetails, SiteDetails, CameraDetails {
+
+    String testRuleName = "MotionTestRule_" + CommonMethods.getTimestamp_hh_mm_ss();
+    String testRuleRecipientEmail = "tqa4712@gmail.com";
+    By rulesMenuOption = By.xpath("//div/span[text()='Rules']");
+    String ruleType = "Motion";
+    String day = "Monday";
+    String startFromTime = "02:00";
+    String endToTime = "05:00";
+
+    @Test(priority = 1,description = "Create Rule Alert for Motion")
+    public void createMotionRuleAndVerifyFromAlertPage() {
+        pageFactory.getLoginPage().loginWithValidCredentials(customerEmail, "123456");
+        pageFactory.getSidebarMenu().navigateToRulesPageFromSidemenu();
+        pageFactory.getRulesPage().clickAddNewRuleButton();
+        pageFactory.getRulesPage().enterRuleName(testRuleName);
+        pageFactory.getRulesPage().selectRuleSite(siteName+" Edit");
+        pageFactory.getRulesPage().selectCameraForRule(camNameUplink+" Edit");
+        pageFactory.getRulesPage().selectAllDayScheduleForRule();
+        pageFactory.getRulesPage().saveRuleScheduleDetails();
+        pageFactory.getRulesPage().enterRuleRecipientEmailOrPhone(testRuleRecipientEmail);
+        pageFactory.getRulesPage().selectAlertType(ruleType);
+        pageFactory.getRulesPage().clickCreateAlertButton();
+        pageFactory.getRulesPage().emailTest();
+        pageFactory.getRulesPage().verifyRuleFromRulesTable(testRuleName);
+    }
+
+    @Test(priority = 2,description = "Verify Rule Alert for Motion From Alerts Page")
+    public void verifyMotionRuleFromAlertsPage() {
+        pageFactory.getSidebarMenu().navigateToAlertsPageFromSidemenu();
+        pageFactory.getAlertsPage().filterAlertsTableBySiteName(siteName+" Edit");
+        pageFactory.getAlertsPage().filterAlertsTableByCameraName(camNameUplink+" Edit");
+        pageFactory.getAlertsPage().filterAlertsTableByRuleNameFilter(testRuleName);
+        pageFactory.getAlertsPage().filterAlertsTableByDays();
+        pageFactory.getAlertsPage().verifyNoRecordInAlertsTable(testRuleName);
+    }
+
+    @Test (priority = 3,description = "Verify Rule Alert Data - Edit And Verify ")
+    public void verifyMotionRuleDataAndEditRule() {
+        wait.until(ExpectedConditions.elementToBeClickable(rulesMenuOption)).click();
+        pageFactory.getRulesPage().searchTheRuleFromRulesTable(testRuleName);
+        pageFactory.getRulesPage().editRuleFromRulesTable(testRuleName);
+        pageFactory.getRulesPage().verifyCameraForRule(camNameUplink+" Edit");
+        pageFactory.getRulesPage().verifyRecipientsForRule(testRuleRecipientEmail);
+        pageFactory.getRulesPage().verifyNotificationAlertsForRule();
+        pageFactory.getRulesPage().verifyAlertTypeForRule(ruleType);
+        pageFactory.getRulesPage().editNotificationSchedule(day,startFromTime,endToTime);
+        pageFactory.getRulesPage().searchTheRuleFromRulesTable(testRuleName);
+        pageFactory.getRulesPage().editRuleFromRulesTable(testRuleName);
+        pageFactory.getRulesPage().verifyNotificationForCustomDays(day,startFromTime,endToTime);
+        pageFactory.getRulesPage().closeTheEditPopup();
+    }
+
+    @Test(priority =4,description = "Delete the Created Rule Alert for Motion")
+    public void deleteMotionRule(){
+        pageFactory.getRulesPage().searchTheRuleFromRulesTable(testRuleName);
+        pageFactory.getRulesPage().deleteRule(testRuleName);
+        pageFactory.getRulesPage().confirmDeletion();
+    }
+}

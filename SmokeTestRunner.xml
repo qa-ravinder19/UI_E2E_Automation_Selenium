@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Smoke Test Suite">
+    <listeners>
+        <listener class-name="ExtentReporter.Listeners"/>
+    </listeners>
+
+    <test name="Tests suite">
+        <classes>
+            <class name="SmokeTest.TC001_AddDealer"/>
+            <class name="SmokeTest.TC002_AddCustomer"/>
+            <class name="SmokeTest.TC003_AddSite"/>
+            <class name="SmokeTest.TC004_AddCameraWithUplink"/>
+            <class name="SmokeTest.TC004_AddCameraWithIPAddress"/>
+            <class name="SmokeTest.TC006_DeleteCreatedData"/>
+            <class name="SmokeTest.TC007_DeleteCreatedDealerAndCustomer"/>
+        </classes>
+    </test>
+</suite>

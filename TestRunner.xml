@@ -1,0 +1,26 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Smoke Test Suite">
+    <listeners>
+        <listener class-name="ExtentReporter.Listeners"/>
+    </listeners>
+
+    <test name="Tests suite">
+        <classes>
+            <class name="TestCases.AlertsModule.TC01_CreateRuleForMotionAndVerify"/>
+            <class name="TestCases.AlertsModule.TC02_CreateRuleForLineCrossingAndVerify"/>
+            <class name="TestCases.AlertsModule.TC03_CreateRuleForIntrusionAndVerify"/>
+            <class name="TestCases.AlertsModule.TC04_CreateRuleForFacialDetectionAndVerify"/>
+            <class name="TestCases.AlertsModule.TC07_CreateRuleForHealthCheckAndVerify"/>
+            <class name="TestCases.AlertsModule.TC05_ValidationCheckerCreateRule"/>
+            <class name="TestCases.UsersModule.TC01_CreateUser"/>
+            <class name="TestCases.SitesModule.TC01_CreateSiteAndVerifyFromMonitoring"/>
+            <class name="TestCases.Displays.TC01_CreateAndVerifyDisplay"/>
+            <class name="TestCases.Displays.TC02_CreateClipAndVerify"/>
+            <class name="TestCases.ForgotPassword.TC01_ForgotPassword"/>
+            <class name="TestCases.AlertsModule.TC006ReviewAndDeleteAlert"/>
+            <class name="TestCases.AddAndDeleteCameras.TC001_AddCameraWithUplink" />
+            <class name="TestCases.AddAndDeleteCameras.TC002_AddCameraWithIPAddress" />
+            <class name="TestCases.Dashboard.TC001_VerifyDashboard" />
+        </classes>
+    </test>
+</suite>
